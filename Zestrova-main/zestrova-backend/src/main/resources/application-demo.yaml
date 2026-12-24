@@ -1,0 +1,21 @@
+server:
+  address: 127.0.0.1
+spring:
+  web:
+    resources:
+      static-locations: file:./web/,classpath:/static/
+  datasource:
+    url: jdbc:h2:mem:zestrova;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  kafka:
+    listener:
+      auto-startup: false
+management:
+  health:
+    redis:
+      enabled: false
+zestrova.rate-limit: false
